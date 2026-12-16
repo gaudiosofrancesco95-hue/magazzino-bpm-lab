@@ -201,6 +201,7 @@ alter table public.categories enable row level security;
 alter table public.products   enable row level security;
 alter table public.movements  enable row level security;
 
+grant usage on schema public to authenticated;
 revoke all on public.categories, public.products, public.movements from anon;
 revoke update, delete, truncate on public.products from authenticated;
 revoke insert, update, delete, truncate on public.movements from authenticated;
